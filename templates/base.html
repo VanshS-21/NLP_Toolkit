@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Flask Study Lab{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page-noise" aria-hidden="true"></div>
+  <nav class="site-nav">
+    <a class="wordmark" href="{{ url_for('index') }}">Flask <span>Study Lab</span></a>
+    {% if session.get('username') %}
+      <div class="nav-user"><span>{{ session['username'] }}</span><a href="{{ url_for('logout') }}">Log out</a></div>
+    {% endif %}
+  </nav>
+  <div class="flash-area">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="flash {{ category }}">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+  </div>
+  {% block content %}{% endblock %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

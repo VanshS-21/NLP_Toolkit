@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Create account · Flask Study Lab{% endblock %}
+
+{% block content %}
+<section class="auth-layout">
+  <div class="intro-panel">
+    <p class="eyebrow">YOUR LEARNING SPACE</p>
+    <h1>Start with a question. Leave with an explanation.</h1>
+    <p>This mini-project is a practical place to learn forms, sessions, routes, and AI requests in Flask.</p>
+  </div>
+  <main class="form-card">
+    <p class="eyebrow">CREATE ACCOUNT</p>
+    <h2>Join the lab</h2>
+    <form method="post" class="stack-form">
+      <label>Full name<input type="text" name="fullname" autocomplete="name" required></label>
+      <label>Email address<input type="email" name="email" autocomplete="email" required></label>
+      <label>Username<input type="text" name="username" autocomplete="username" required></label>
+      <label>Password<input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+      <label>Confirm password<input type="password" name="confirm_password" autocomplete="new-password" minlength="8" required></label>
+      <button type="submit">Create account <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="form-footer">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+  </main>
+</section>
+{% endblock %}

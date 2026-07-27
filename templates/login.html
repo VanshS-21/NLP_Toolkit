@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Login · Flask Study Lab{% endblock %}
+
+{% block content %}
+<section class="auth-layout">
+  <div class="intro-panel">
+    <p class="eyebrow">FLASK STUDY LAB</p>
+    <h1>Turn your data questions into clear next steps.</h1>
+    <p>Log in to use your small, focused Gemini-powered analysis space.</p>
+  </div>
+  <main class="form-card">
+    <p class="eyebrow">WELCOME BACK</p>
+    <h2>Log in</h2>
+    <form method="post" class="stack-form">
+      <label>Username<input type="text" name="username" autocomplete="username" required></label>
+      <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+      <button type="submit">Enter the lab <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="form-footer">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+  </main>
+</section>
+{% endblock %}

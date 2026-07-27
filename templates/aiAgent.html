@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}AI Assistant · Flask Study Lab{% endblock %}
+
+{% block content %}
+<main class="assistant-shell">
+  <header class="assistant-header">
+    <div>
+      <p class="eyebrow">GEMINI WORKBENCH</p>
+      <h1>What would you like to explore, {{ username }}?</h1>
+    </div>
+    {% if history %}
+      <form action="{{ url_for('clear_history') }}" method="post">
+        <button class="secondary-button" type="submit">Clear history</button>
+      </form>
+    {% endif %}
+  </header>
+
+  <section class="workspace-grid">
+    <form action="{{ url_for('ai_agent') }}" method="post" class="prompt-card" id="prompt-form">
+      <label for="task">Choose an analysis mode</label>
+      <select id="task" name="task">
+        <option value="free_form">Free-form agent (no added instruction)</option>
+        <option value="general">General suggestion</option>
+        <option value="ner">Named entity recognition</option>
+        <option value="sentiment">Sentiment analysis</option>
+        <option value="summarization">Text summarization</option>
+        <option value="translation">Translation</option>
+        <option value="classification">Text classification</option>
+      </select>
+      <label for="prompt">Your prompt</label>
+      <textarea id="prompt" name="prompt" rows="9" placeholder="Example: Analyse the sentiment of this product review…" required></textarea>
+      <button type="submit" id="run-button">Run analysis <span aria-hidden="true">↗</span></button>
+      <p class="hint">The selected mode guides the instructions sent with your prompt.</p>
+    </form>
+
+    <section class="history-panel" aria-live="polite">
+      {% if history %}
+        {% for item in history|reverse %}
+          <article class="chat-turn">
+            <p class="turn-label">{{ item.task|replace('_', ' ')|title }}</p>
+            <h2>{{ item.prompt }}</h2>
+            <pre>{{ item.result }}</pre>
+          </article>
+        {% endfor %}
+      {% else %}
+        <div class="empty-state">
+          <p class="eyebrow">READY WHEN YOU ARE</p>
+          <h2>Your responses will appear here.</h2>
+          <p>Try sentiment analysis on a review, or ask for a three-sentence summary.</p>
+        </div>
+      {% endif %}
+    </section>
+  </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.getElementById('prompt-form').addEventListener('submit', function () {
+    const button = document.getElementById('run-button');
+    button.disabled = true;
+    button.textContent = 'Thinking…';
+  });
+</script>
+{% endblock %}
